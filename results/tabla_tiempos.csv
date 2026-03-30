@@ -1,0 +1,13 @@
+#,Algoritmo,Complejidad,Tamaño,Tiempo (s)
+1,TimSort,O(n log n),25290,0.172084
+2,Comb Sort,O(n²/2^p),25290,0.60071
+3,Selection Sort,O(n²),25290,129.255758
+4,Tree Sort,O(n log n),25290,9.51705
+5,Pigeonhole Sort,O(n + rango),25290,0.068572
+6,Bucket Sort,O(n + k),25290,0.580488
+7,QuickSort,O(n log n),25290,0.448823
+8,HeapSort,O(n log n),25290,0.384002
+9,Bitonic Sort,O(n log² n),25290,1.202849
+10,Gnome Sort,O(n²),25290,172.165433
+11,Binary Insertion Sort,O(n log n) comp,25290,12.349054
+12,Radix Sort,O(n * d),25290,0.296942
