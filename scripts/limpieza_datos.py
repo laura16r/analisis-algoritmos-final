@@ -38,48 +38,23 @@ def convertir_tipos(fila):
 
 def manejar_faltantes(filas):
 
-    campos_precio  = ["open", "high", "low"]
-    campo_volumen  = "volume"
-
-    volumenes = [f[campo_volumen] for f in filas if f[campo_volumen] is not None]
-    vol_promedio = int(sum(volumenes) / len(volumenes)) if volumenes else 0
-
-    for campo in campos_precio:
-        i = 0
-        while i < len(filas):
-            if filas[i][campo] is None:
-                anterior_idx = i - 1
-                while anterior_idx >= 0 and filas[anterior_idx][campo] is None:
-                    anterior_idx -= 1
-
-                siguiente_idx = i + 1
-                while siguiente_idx < len(filas) and filas[siguiente_idx][campo] is None:
-                    siguiente_idx += 1
-
-                if anterior_idx >= 0 and siguiente_idx < len(filas):
-                    val_ant = filas[anterior_idx][campo]
-                    val_sig = filas[siguiente_idx][campo]
-                    pasos   = siguiente_idx - anterior_idx
-                    for j in range(anterior_idx + 1, siguiente_idx):
-                        t = (j - anterior_idx) / pasos
-                        filas[j][campo] = round(val_ant + t * (val_sig - val_ant), 4)
-
-                elif anterior_idx >= 0:
-                    for j in range(anterior_idx + 1, len(filas)):
-                        if filas[j][campo] is None:
-                            filas[j][campo] = filas[anterior_idx][campo]
-
-                elif siguiente_idx < len(filas):
-                    for j in range(0, siguiente_idx):
-                        if filas[j][campo] is None:
-                            filas[j][campo] = filas[siguiente_idx][campo]
-            i += 1
-
+    campos = ["open", "close", "high", "low", "volume"]
+    
+    filas_limpias = []
     for fila in filas:
-        if fila[campo_volumen] is None:
-            fila[campo_volumen] = vol_promedio
-
-    return filas
+        tiene_faltante = False
+        for campo in campos:
+            if fila[campo] is None or fila[campo] == "":
+                tiene_faltante = True
+                break
+        if not tiene_faltante:
+            filas_limpias.append(fila)
+    
+    eliminadas = len(filas) - len(filas_limpias)
+    if eliminadas > 0:
+        print(f"  [INFO] Se eliminaron {eliminadas} filas con valores faltantes")
+    
+    return filas_limpias
 
 def detectar_anomalias(filas, ticker):
 
